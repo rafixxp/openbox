@@ -22,8 +22,7 @@ installer otomatis ke disk.
 
 ## 📋 Prerequisites & Lingkungan Kerja
 
-Sebelum melakukan build CubeSH, pastikan perangkat
-dan lingkungan kerja memenuhi kebutuhan berikut.
+Spesifikasi minimum untuk menjalankan CubeSH adalah sebagai berikut.
 
 ### Minimum Requirements
 
