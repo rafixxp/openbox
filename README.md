@@ -1,21 +1,52 @@
-# 🐧 Project Remastering Distro Linux - Openbox Server Minimalist
+# 🐧 Project Remastering Distro Linux - CubeSH Server Minimalist
 
-Repositori ini berisi konfigurasi dan skrip untuk membangun (*build*) **Distro Linux Server Minimalis** berbasis Debian Bookworm menggunakan `live-build`. 
+Repositori ini berisi konfigurasi dan skrip untuk membangun
+(*build*) **Distro Linux Server Minimalis CubeSH** berbasis Debian
+Bookworm menggunakan `live-build`.
 
-Distro ini dirancang khusus untuk infrastruktur Virtual Machine (VM) web server yang super ringan (RAM *idle* ±80MB) dan dilengkapi *installer* otomatis ke disk.
+CubeSH dirancang untuk kebutuhan infrastruktur Virtual Machine (VM)
+web server dengan penggunaan resource yang ringan dan dilengkapi
+installer otomatis ke disk.
 
+## 👥 Anggota Kelompok
+
+| No. | Nama | NPM |
+|---|---|---|
+| 1 | Lutfi Fitriani | 257006111011 |
+| 2 | Rafi Ahfa Fauzan | 257006111014 |
+| 3 | Fauzi Awaludin Kamal | 257006111027 |
+| 4 | Rangga Rachman Syach | 257006111050 |
+| 5 | Azkia Nurul Pauziah | 257006111056 |
+| 6 | Fazlee Khayru Aozora | 257006111066 |
 ---
 
 ## 📋 Prerequisites & Lingkungan Kerja
 
-Sebelum mulai, **WAJIB** menggunakan OS Linux. Seluruh anggota kelompok bisa memilih salah satu dari dua opsi lingkungan berikut:
+Sebelum melakukan build CubeSH, pastikan perangkat
+dan lingkungan kerja memenuhi kebutuhan berikut.
 
-### Opsi A: Menggunakan VirtualBox (Sangat Direkomendasikan)
-1. Install **VirtualBox** di laptop/PC masing-masing.
-2. Buat VM baru dan install **Debian 12 (Bookworm)** atau **Ubuntu 22.04/24.04 LTS**.
-3. Pastikan koneksi internet VM lancar dan memiliki alokasi *storage* minimal **15–20 GB**.
+### Minimum Requirements
 
-### Opsi B: Menggunakan WSL 2 (Windows Subsystem for Linux)
-1. Buka PowerShell/Terminal di Windows (sebagai Administrator), lalu jalankan:
-   ```bash
-   wsl --install -d Debian
+| Komponen | Spesifikasi Minimal |
+|---|---|
+| RAM | 1 GB |
+| Storage | 10 GB |
+| CPU | Single Core |
+
+### Recommended Requirements
+
+| Komponen | Spesifikasi Disarankan |
+|---|---|
+| RAM | 2 GB |
+| Storage | 20 GB |
+| CPU | Dual Core |
+
+### Lingkungan Kerja
+
+Sistem operasi Linux diperlukan untuk proses build distro.
+
+VirtualBox direkomendasikan agar proses build dapat
+dilakukan dalam lingkungan virtual yang terpisah.
+
+Gunakan Debian 12 (Bookworm) atau Ubuntu 22.04/24.04 LTS
+pada VM, serta pastikan koneksi internet tersedia.
