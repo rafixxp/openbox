@@ -1,0 +1,11 @@
+{
+  "dita": {
+    "host": "localhost",
+    "username": "dita",
+    "password": "dwimeilani",
+    "database": "crud",
+    "databases": [
+      "crud"
+    ]
+  }
+}

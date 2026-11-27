@@ -1,9 +1,9 @@
-PRETTY_NAME="Openbox 1.0"
-NAME="Openbox"
+PRETTY_NAME="CubeSH 1.0"
+NAME="CubeSH"
 VERSION_ID="1.0"
 VERSION="1.0 (Trixie)"
 VERSION_CODENAME=trixie
-ID=openbox
+ID=cubesh
 ID_LIKE=debian
 HOME_URL="https://github.com/rafixxp/openbox"
 SUPPORT_URL="https://github.com/rafixxp/openbox/issues"

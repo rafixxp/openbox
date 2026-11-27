@@ -1,4 +1,4 @@
-wslinux-image-amd64
+linux-image-amd64
 grub-efi-amd64
 grub-efi-amd64-bin
 grub-pc-bin
@@ -19,5 +19,13 @@ whiptail
 dosfstools
 build-essential
 python3
+npm
+composer
+nodejs
+nginx
+openssl
+certbot
+mariadb-server
+mariadb-client
 make
 dbus
