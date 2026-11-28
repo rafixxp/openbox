@@ -1,5 +1,8 @@
 name: Build & Release ISO
 
+on:
+  workflow_dispatch: 
+  
 jobs:
   build:
     runs-on: ubuntu-latest
