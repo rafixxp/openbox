@@ -1,10 +1,10 @@
-[2026-11-27 13:53:36] lb build 
+[2026-11-27 14:51:30] lb build 
 P: live-build 20250814
 P: Building for a debian/bookworm/amd64 system
-[2026-11-27 13:53:37] lb bootstrap 
+[2026-11-27 14:51:30] lb bootstrap 
 P: Setting up clean exit handler
-[2026-11-27 13:53:37] lb bootstrap_cache restore
-[2026-11-27 13:53:37] lb bootstrap_debootstrap 
+[2026-11-27 14:51:30] lb bootstrap_cache restore
+[2026-11-27 14:51:30] lb bootstrap_debootstrap 
 P: Begin bootstrapping system...
 P: If the following stage fails, the most likely cause of the problem is with your mirror configuration or a caching proxy.
 P: Running debootstrap (download-only)...
@@ -879,52 +879,52 @@ I: Configuring tasksel...
 I: Configuring tasksel-data...
 I: Configuring libc-bin...
 I: Base system installed successfully.
-[2026-11-27 13:59:06] lb bootstrap_cache save
+[2026-11-27 14:54:23] lb bootstrap_cache save
 P: Saving bootstrap stage to cache...
 P: Bootstrap stage completed
 P: Begin unmounting filesystems...
 P: Saving caches...
 Reading package lists...
 Building dependency tree...
-[2026-11-27 13:59:08] lb chroot 
+[2026-11-27 14:54:25] lb chroot 
 P: Setting up clean exit handler
-[2026-11-27 13:59:08] lb chroot_cache restore
-[2026-11-27 13:59:09] lb chroot_prep install all mode-archives-chroot
-[2026-11-27 13:59:09] lb chroot_devpts install
+[2026-11-27 14:54:25] lb chroot_cache restore
+[2026-11-27 14:54:25] lb chroot_prep install all mode-archives-chroot
+[2026-11-27 14:54:25] lb chroot_devpts install
 P: Begin mounting /dev...
-[2026-11-27 13:59:09] lb chroot_proc install
+[2026-11-27 14:54:25] lb chroot_proc install
 P: Begin mounting /proc...
-[2026-11-27 13:59:09] lb chroot_selinuxfs install
-[2026-11-27 13:59:09] lb chroot_sysfs install
+[2026-11-27 14:54:25] lb chroot_selinuxfs install
+[2026-11-27 14:54:25] lb chroot_sysfs install
 P: Begin mounting /sys...
-[2026-11-27 13:59:09] lb chroot_debianchroot install
+[2026-11-27 14:54:25] lb chroot_debianchroot install
 P: Configuring file /etc/debian_chroot
-[2026-11-27 13:59:09] lb chroot_dpkg install
+[2026-11-27 14:54:25] lb chroot_dpkg install
 P: Configuring file /sbin/start-stop-daemon
 dpkg-divert: warning: diverting file '/sbin/start-stop-daemon' from an Essential package with rename is dangerous, use --no-rename
-[2026-11-27 13:59:10] lb chroot_tmpfs install
-[2026-11-27 13:59:10] lb chroot_sysv-rc install
+[2026-11-27 14:54:25] lb chroot_tmpfs install
+[2026-11-27 14:54:25] lb chroot_sysv-rc install
 P: Configuring file /usr/sbin/policy-rc.d
 update-alternatives: using /usr/sbin/policy-rc.d.live-build to provide /usr/sbin/policy-rc.d (policy-rc.d) in auto mode
-[2026-11-27 13:59:10] lb chroot_hosts install
+[2026-11-27 14:54:25] lb chroot_hosts install
 P: Configuring file /etc/hosts
-[2026-11-27 13:59:10] lb chroot_resolv install
+[2026-11-27 14:54:25] lb chroot_resolv install
 P: Configuring file /etc/resolv.conf
-[2026-11-27 13:59:10] lb chroot_hostname install
+[2026-11-27 14:54:25] lb chroot_hostname install
 P: Configuring file /etc/hostname
 P: Configuring file /bin/hostname
-[2026-11-27 13:59:10] lb chroot_apt install
+[2026-11-27 14:54:25] lb chroot_apt install
 P: Configuring file /etc/apt/apt.conf
-[2026-11-27 13:59:11] lb chroot_archives chroot install
+[2026-11-27 14:54:25] lb chroot_archives chroot install
 P: Configuring file /etc/apt/sources.list
 Hit:1 http://deb.debian.org/debian bookworm InRelease
-Get:2 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
+Get:2 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
 Get:3 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
-Get:4 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
+Get:4 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
 Get:5 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
 Get:6 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
 Get:7 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 15.7 MB in 33s (479 kB/s)
+Fetched 15.7 MB in 30s (522 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -942,14 +942,14 @@ Calculating upgrade...
 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 Reading package lists...
 Building dependency tree...
-[2026-11-27 13:59:48] lb chroot_linux-image 
+[2026-11-27 14:54:59] lb chroot_linux-image 
 P: Begin scheduling kernel image installation...
-[2026-11-27 13:59:48] lb chroot_firmware 
-[2026-11-27 13:59:48] lb chroot_preseed 
+[2026-11-27 14:54:59] lb chroot_firmware 
+[2026-11-27 14:54:59] lb chroot_preseed 
 P: Begin executing local preseeds...
-[2026-11-27 13:59:48] lb chroot_includes_before_packages 
+[2026-11-27 14:54:59] lb chroot_includes_before_packages 
 P: Begin copying chroot includes before packages have been installed...
-[2026-11-27 13:59:48] lb chroot_package-lists install
+[2026-11-27 14:54:59] lb chroot_package-lists install
 P: Begin queueing installation of package lists (install pass)...
 Reading package lists...
 Building dependency tree...
@@ -961,7 +961,7 @@ The following NEW packages will be installed:
 Need to get 104 kB of archives.
 After this operation, 432 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian bookworm/main amd64 dctrl-tools amd64 2.24-3+b1 [104 kB]
-Fetched 104 kB in 0s (737 kB/s)
+Fetched 104 kB in 0s (556 kB/s)
 Selecting previously unselected package dctrl-tools.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8752 files and directories currently installed.)
 Preparing to unpack .../dctrl-tools_2.24-3+b1_amd64.deb ...
@@ -981,7 +981,7 @@ Purging configuration files for dctrl-tools (2.24-3+b1) ...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 13:59:52] lb chroot_install-packages install
+[2026-11-27 14:55:02] lb chroot_install-packages install
 P: Begin installing packages (install pass)...
 Reading package lists...
 Building dependency tree...
@@ -1836,7 +1836,7 @@ Get:549 http://deb.debian.org/debian bookworm/main amd64 npm all 9.2.0~ds1-1 [66
 Get:550 http://deb.debian.org/debian bookworm/main amd64 parted amd64 3.5-3 [39.1 kB]
 Get:551 http://deb.debian.org/debian bookworm/main amd64 zstd amd64 1.5.4+dfsg2-5 [701 kB]
 Preconfiguring packages ...
-Fetched 229 MB in 8min 12s (466 kB/s)
+Fetched 229 MB in 9min 6s (420 kB/s)
 Selecting previously unselected package libdbus-1-3:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8752 files and directories currently installed.)
 Preparing to unpack .../00-libdbus-1-3_1.14.10-1~deb12u1_amd64.deb ...
@@ -3923,11 +3923,11 @@ Setting up openssh-server (1:9.2p1-2+deb12u10) ...
 
 Creating config file /etc/ssh/sshd_config with new version
 Creating SSH2 RSA key; this may take some time ...
-3072 SHA256:ilqHUSBxhyLLQmfzANBI0ZxTmS9fQAYaeeKcFH0gO0o root@realme-8 (RSA)
+3072 SHA256:92WdIgvkodoWC5tqy96FMb713mYGUj5yXVyt+Xx+jqs root@realme-8 (RSA)
 Creating SSH2 ECDSA key; this may take some time ...
-256 SHA256:WFtv1HLO7PUP3Ulx/bMba0AAP1pUfomYH5o/By8BLW8 root@realme-8 (ECDSA)
+256 SHA256:H4dg1sCbYvD8W2jpmY1MdFyMrrnTGYzCpQ2HqsZ5VEk root@realme-8 (ECDSA)
 Creating SSH2 ED25519 key; this may take some time ...
-256 SHA256:aUm5T/j6FUpnjS4O4cU1GRPnma5V760UKudH+9NAF6E root@realme-8 (ED25519)
+256 SHA256:4p1T2By4q9VRJzaOX/lRPnf49wGR5dM2J8jn5R4o1Qk root@realme-8 (ED25519)
 Running in chroot, ignoring request.
 All runlevel operations denied by policy
 invoke-rc.d: policy-rc.d denied execution of start.
@@ -4269,7 +4269,7 @@ live-boot: core filesystems dm-verity devices utils udev blockdev dns.
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:12:28] lb chroot_package-lists live
+[2026-11-27 15:06:06] lb chroot_package-lists live
 P: Begin queueing installation of package lists (live pass)...
 Reading package lists...
 Building dependency tree...
@@ -4300,7 +4300,7 @@ Purging configuration files for dctrl-tools (2.24-3+b1) ...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:12:35] lb chroot_install-packages live
+[2026-11-27 15:06:09] lb chroot_install-packages live
 P: Begin installing packages (live pass)...
 Reading package lists...
 Building dependency tree...
@@ -4344,7 +4344,7 @@ dbus is already the newest version (1.14.10-1~deb12u1).
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:12:38] lb chroot_includes_after_packages 
+[2026-11-27 15:06:10] lb chroot_includes_after_packages 
 P: Begin copying chroot includes after packages have been installed...
 P: Copying includes.chroot into chroot using rsync...
 sending incremental file list
@@ -5639,9 +5639,9 @@ usr/nodes/storage/site-owners.json
 usr/nodes/storage/logs/
 usr/nodes/storage/logs/actions.log
 
-sent 69.790.977 bytes  received 21.873 bytes  139.625.700,00 bytes/sec
-total size is 69.695.449  speedup is 1,00
-[2026-11-27 14:12:39] lb chroot_hooks 
+sent 69.792.591 bytes  received 21.889 bytes  46.542.986,67 bytes/sec
+total size is 69.697.063  speedup is 1,00
+[2026-11-27 15:06:11] lb chroot_hooks 
 P: Begin executing hooks...
 P: Executing hook config/hooks/normal/1000-create-mtab-symlink.hook.chroot...
 P: Executing hook config/hooks/normal/1010-enable-cryptsetup.hook.chroot...
@@ -5669,12 +5669,12 @@ P: Executing hook config/hooks/normal/9010-remove-python-pyc.hook.chroot...
 P: Executing hook config/hooks/normal/9020-remove-man-cache.hook.chroot...
 P: Executing hook config/hooks/live/00-live-user.chroot...
 passwd: password changed.
-P: Executing hook config/hooks/live/0010-disable-kexec-tools.hook.chroot...
+[H[2J[3JP: Executing hook config/hooks/live/0010-disable-kexec-tools.hook.chroot...
 P: Executing hook config/hooks/live/0050-disable-sysvinit-tmpfs.hook.chroot...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:12:44] lb chroot_hacks 
+[2026-11-27 15:06:12] lb chroot_hacks 
 P: Begin executing hacks...
 update-initramfs: Generating /boot/initrd.img-6.1.0-50-amd64
 W: Possible missing firmware /lib/firmware/i915/skl_huc_2.0.0.bin for module i915
@@ -5726,83 +5726,83 @@ W: Possible missing firmware /lib/firmware/i915/adls_dmc_ver2_01.bin for module 
 W: Possible missing firmware /lib/firmware/i915/adlp_dmc_ver2_16.bin for module i915
 W: Possible missing firmware /lib/firmware/i915/dg2_dmc_ver2_07.bin for module i915
 live-boot: core filesystems dm-verity devices utils udev blockdev dns.
-[2026-11-27 14:13:49] lb chroot_interactive 
-[2026-11-27 14:13:49] lb chroot_prep remove all mode-archives-chroot
-[2026-11-27 14:13:49] lb chroot_archives chroot remove
+[2026-11-27 15:06:34] lb chroot_interactive 
+[2026-11-27 15:06:34] lb chroot_prep remove all mode-archives-chroot
+[2026-11-27 15:06:34] lb chroot_archives chroot remove
 P: Deconfiguring file /etc/apt/sources.list
 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-Get:2 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
+Get:2 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
 Get:3 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
-Get:4 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
+Get:4 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
 Get:5 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
 Get:6 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
 Get:7 http://deb.debian.org/debian bookworm/contrib amd64 Packages [53.5 kB]
 Get:8 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
 Get:9 http://deb.debian.org/debian bookworm/non-free-firmware amd64 Packages [6368 B]
 Get:10 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 24.7 MB in 44s (558 kB/s)
+Fetched 24.7 MB in 46s (541 kB/s)
 Reading package lists...
-[2026-11-27 14:14:35] lb chroot_apt remove
+[2026-11-27 15:07:20] lb chroot_apt remove
 P: Deconfiguring file /etc/apt/apt.conf
-[2026-11-27 14:14:35] lb chroot_hostname remove
+[2026-11-27 15:07:20] lb chroot_hostname remove
 P: Deconfiguring file /etc/hostname
 P: Deconfiguring file /bin/hostname
-[2026-11-27 14:14:35] lb chroot_resolv remove
+[2026-11-27 15:07:20] lb chroot_resolv remove
 P: Deconfiguring file /etc/resolv.conf
-[2026-11-27 14:14:35] lb chroot_hosts remove
+[2026-11-27 15:07:20] lb chroot_hosts remove
 P: Deconfiguring file /etc/hosts
-[2026-11-27 14:14:35] lb chroot_sysv-rc remove
+[2026-11-27 15:07:20] lb chroot_sysv-rc remove
 P: Deconfiguring file /usr/sbin/policy-rc.d
-[2026-11-27 14:14:35] lb chroot_tmpfs remove
-[2026-11-27 14:14:35] lb chroot_dpkg remove
+[2026-11-27 15:07:20] lb chroot_tmpfs remove
+[2026-11-27 15:07:20] lb chroot_dpkg remove
 P: Deconfiguring file /sbin/start-stop-daemon
-[2026-11-27 14:14:35] lb chroot_debianchroot remove
+[2026-11-27 15:07:20] lb chroot_debianchroot remove
 P: Deconfiguring file /etc/debian_chroot
-[2026-11-27 14:14:36] lb chroot_sysfs remove
+[2026-11-27 15:07:20] lb chroot_sysfs remove
 P: Begin unmounting /sys...
-[2026-11-27 14:14:36] lb chroot_selinuxfs remove
-[2026-11-27 14:14:36] lb chroot_proc remove
+[2026-11-27 15:07:20] lb chroot_selinuxfs remove
+[2026-11-27 15:07:20] lb chroot_proc remove
 P: Begin unmounting /proc...
-[2026-11-27 14:14:36] lb chroot_devpts remove
+[2026-11-27 15:07:20] lb chroot_devpts remove
 P: Begin unmounting /dev...
-[2026-11-27 14:14:36] lb chroot_cache save
+[2026-11-27 15:07:21] lb chroot_cache save
 P: Chroot stage completed
 P: Begin unmounting filesystems...
 P: Saving caches...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:14:38] lb installer 
+[2026-11-27 15:07:21] lb installer 
 P: Setting up clean exit handler
-[2026-11-27 14:14:38] lb installer_chroot 
+[2026-11-27 15:07:21] lb installer_chroot 
 P: Begin copying chroot for the installer...
-[2026-11-27 14:14:40] lb chroot_prep install all mode-archives-chroot
-[2026-11-27 14:14:40] lb chroot_devpts install
+[2026-11-27 15:07:23] lb chroot_prep install all mode-archives-chroot
+[2026-11-27 15:07:23] lb chroot_devpts install
 P: Begin mounting /dev...
-[2026-11-27 14:14:40] lb chroot_proc install
+[2026-11-27 15:07:23] lb chroot_proc install
 P: Begin mounting /proc...
-[2026-11-27 14:14:40] lb chroot_selinuxfs install
-[2026-11-27 14:14:40] lb chroot_sysfs install
+[2026-11-27 15:07:23] lb chroot_selinuxfs install
+[2026-11-27 15:07:23] lb chroot_sysfs install
 P: Begin mounting /sys...
-[2026-11-27 14:14:40] lb chroot_debianchroot install
+[2026-11-27 15:07:23] lb chroot_debianchroot install
 P: Configuring file /etc/debian_chroot
-[2026-11-27 14:14:40] lb chroot_dpkg install
+[2026-11-27 15:07:23] lb chroot_dpkg install
 P: Configuring file /sbin/start-stop-daemon
 dpkg-divert: warning: diverting file '/sbin/start-stop-daemon' from an Essential package with rename is dangerous, use --no-rename
-[2026-11-27 14:14:40] lb chroot_tmpfs install
-[2026-11-27 14:14:40] lb chroot_sysv-rc install
+[2026-11-27 15:07:23] lb chroot_tmpfs install
+[2026-11-27 15:07:23] lb chroot_sysv-rc install
 P: Configuring file /usr/sbin/policy-rc.d
 update-alternatives: using /usr/sbin/policy-rc.d.live-build to provide /usr/sbin/policy-rc.d (policy-rc.d) in auto mode
-[2026-11-27 14:14:40] lb chroot_hosts install
+[2026-11-27 15:07:23] lb chroot_hosts install
 P: Configuring file /etc/hosts
-[2026-11-27 14:14:40] lb chroot_resolv install
+[2026-11-27 15:07:23] lb chroot_resolv install
 P: Configuring file /etc/resolv.conf
-[2026-11-27 14:14:41] lb chroot_hostname install
+[2026-11-27 15:07:23] lb chroot_hostname install
 P: Configuring file /etc/hostname
 P: Configuring file /bin/hostname
-[2026-11-27 14:14:41] lb chroot_apt install
+[2026-11-27 15:07:23] lb chroot_apt install
 P: Configuring file /etc/apt/apt.conf
-[2026-11-27 14:14:41] lb chroot_archives chroot install
+[2026-11-27 15:07:24] lb chroot_archives chroot install
 P: Configuring file /etc/apt/sources.list
 Hit:1 http://deb.debian.org/debian bookworm InRelease
 Get:2 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
@@ -5811,7 +5811,7 @@ Get:4 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
 Get:5 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
 Get:6 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
 Get:7 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 15.7 MB in 29s (546 kB/s)
+Fetched 15.7 MB in 30s (523 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -5829,11 +5829,11 @@ Calculating upgrade...
 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 Reading package lists...
 Building dependency tree...
-[2026-11-27 14:15:17] lb installer_debian-installer 
+[2026-11-27 15:07:57] lb installer_debian-installer 
 P: No installer wanted, skipping...
-[2026-11-27 14:15:17] lb installer_preseed 
-[2026-11-27 14:15:17] lb chroot_prep remove all mode-archives-chroot
-[2026-11-27 14:15:18] lb chroot_archives chroot remove
+[2026-11-27 15:07:57] lb installer_preseed 
+[2026-11-27 15:07:57] lb chroot_prep remove all mode-archives-chroot
+[2026-11-27 15:07:57] lb chroot_archives chroot remove
 P: Deconfiguring file /etc/apt/sources.list
 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
 Get:2 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
@@ -5845,30 +5845,30 @@ Get:7 http://deb.debian.org/debian bookworm/contrib amd64 Packages [53.5 kB]
 Get:8 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
 Get:9 http://deb.debian.org/debian bookworm/non-free-firmware amd64 Packages [6368 B]
 Get:10 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 24.7 MB in 44s (557 kB/s)
+Fetched 24.7 MB in 54s (459 kB/s)
 Reading package lists...
-[2026-11-27 14:16:03] lb chroot_apt remove
+[2026-11-27 15:08:52] lb chroot_apt remove
 P: Deconfiguring file /etc/apt/apt.conf
-[2026-11-27 14:16:03] lb chroot_hostname remove
+[2026-11-27 15:08:52] lb chroot_hostname remove
 P: Deconfiguring file /etc/hostname
 P: Deconfiguring file /bin/hostname
-[2026-11-27 14:16:04] lb chroot_resolv remove
+[2026-11-27 15:08:52] lb chroot_resolv remove
 P: Deconfiguring file /etc/resolv.conf
-[2026-11-27 14:16:04] lb chroot_hosts remove
+[2026-11-27 15:08:52] lb chroot_hosts remove
 P: Deconfiguring file /etc/hosts
-[2026-11-27 14:16:04] lb chroot_sysv-rc remove
+[2026-11-27 15:08:52] lb chroot_sysv-rc remove
 P: Deconfiguring file /usr/sbin/policy-rc.d
-[2026-11-27 14:16:04] lb chroot_tmpfs remove
-[2026-11-27 14:16:04] lb chroot_dpkg remove
+[2026-11-27 15:08:52] lb chroot_tmpfs remove
+[2026-11-27 15:08:52] lb chroot_dpkg remove
 P: Deconfiguring file /sbin/start-stop-daemon
-[2026-11-27 14:16:04] lb chroot_debianchroot remove
+[2026-11-27 15:08:52] lb chroot_debianchroot remove
 P: Deconfiguring file /etc/debian_chroot
-[2026-11-27 14:16:04] lb chroot_sysfs remove
+[2026-11-27 15:08:52] lb chroot_sysfs remove
 P: Begin unmounting /sys...
-[2026-11-27 14:16:05] lb chroot_selinuxfs remove
-[2026-11-27 14:16:05] lb chroot_proc remove
+[2026-11-27 15:08:52] lb chroot_selinuxfs remove
+[2026-11-27 15:08:52] lb chroot_proc remove
 P: Begin unmounting /proc...
-[2026-11-27 14:16:05] lb chroot_devpts remove
+[2026-11-27 15:08:52] lb chroot_devpts remove
 P: Begin unmounting /dev...
 P: Installer stage completed
 P: Begin unmounting filesystems...
@@ -5876,46 +5876,46 @@ P: Saving caches...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:16:06] lb binary 
+[2026-11-27 15:08:53] lb binary 
 P: Setting up clean exit handler
-[2026-11-27 14:16:06] lb binary_chroot 
+[2026-11-27 15:08:53] lb binary_chroot 
 P: Begin copying chroot...
 P: This may take a while.
-[2026-11-27 14:16:08] lb chroot_prep install devpts proc selinuxfs sysfs
-[2026-11-27 14:16:08] lb chroot_devpts install
+[2026-11-27 15:08:54] lb chroot_prep install devpts proc selinuxfs sysfs
+[2026-11-27 15:08:54] lb chroot_devpts install
 P: Begin mounting /dev...
-[2026-11-27 14:16:08] lb chroot_proc install
+[2026-11-27 15:08:54] lb chroot_proc install
 P: Begin mounting /proc...
-[2026-11-27 14:16:08] lb chroot_selinuxfs install
-[2026-11-27 14:16:08] lb chroot_sysfs install
+[2026-11-27 15:08:54] lb chroot_selinuxfs install
+[2026-11-27 15:08:54] lb chroot_sysfs install
 P: Begin mounting /sys...
-[2026-11-27 14:16:08] lb chroot_prep install dpkg tmpfs sysv-rc hosts resolv hostname apt mode-apt-install-binary mode-archives-chroot
-[2026-11-27 14:16:08] lb chroot_dpkg install
+[2026-11-27 15:08:54] lb chroot_prep install dpkg tmpfs sysv-rc hosts resolv hostname apt mode-apt-install-binary mode-archives-chroot
+[2026-11-27 15:08:54] lb chroot_dpkg install
 P: Configuring file /sbin/start-stop-daemon
 dpkg-divert: warning: diverting file '/sbin/start-stop-daemon' from an Essential package with rename is dangerous, use --no-rename
-[2026-11-27 14:16:09] lb chroot_tmpfs install
-[2026-11-27 14:16:09] lb chroot_sysv-rc install
+[2026-11-27 15:08:54] lb chroot_tmpfs install
+[2026-11-27 15:08:54] lb chroot_sysv-rc install
 P: Configuring file /usr/sbin/policy-rc.d
 update-alternatives: using /usr/sbin/policy-rc.d.live-build to provide /usr/sbin/policy-rc.d (policy-rc.d) in auto mode
-[2026-11-27 14:16:09] lb chroot_hosts install
+[2026-11-27 15:08:54] lb chroot_hosts install
 P: Configuring file /etc/hosts
-[2026-11-27 14:16:09] lb chroot_resolv install
+[2026-11-27 15:08:54] lb chroot_resolv install
 P: Configuring file /etc/resolv.conf
-[2026-11-27 14:16:09] lb chroot_hostname install
+[2026-11-27 15:08:54] lb chroot_hostname install
 P: Configuring file /etc/hostname
 P: Configuring file /bin/hostname
-[2026-11-27 14:16:09] lb chroot_apt install-binary
+[2026-11-27 15:08:54] lb chroot_apt install-binary
 P: Configuring file /etc/apt/apt.conf
-[2026-11-27 14:16:09] lb chroot_archives chroot install
+[2026-11-27 15:08:54] lb chroot_archives chroot install
 P: Configuring file /etc/apt/sources.list
 Hit:1 http://deb.debian.org/debian bookworm InRelease
-Get:2 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
-Get:3 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
-Get:4 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
+Get:2 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
+Get:3 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
+Get:4 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
 Get:5 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
 Get:6 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
 Get:7 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 15.7 MB in 28s (561 kB/s)
+Fetched 15.7 MB in 29s (545 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -5933,7 +5933,7 @@ Calculating upgrade...
 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 Reading package lists...
 Building dependency tree...
-[2026-11-27 14:16:45] lb binary_rootfs 
+[2026-11-27 15:09:27] lb binary_rootfs 
 P: Begin building root filesystem image...
 Reading package lists...
 Building dependency tree...
@@ -5946,7 +5946,7 @@ Need to get 240 kB of archives.
 After this operation, 645 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian bookworm/main amd64 liblzo2-2 amd64 2.10-2 [56.9 kB]
 Get:2 http://deb.debian.org/debian bookworm/main amd64 squashfs-tools amd64 1:4.5.1-1 [183 kB]
-Fetched 240 kB in 0s (634 kB/s)
+Fetched 240 kB in 0s (479 kB/s)
 Selecting previously unselected package liblzo2-2:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8752 files and directories currently installed.)
 Preparing to unpack .../liblzo2-2_2.10-2_amd64.deb ...
@@ -5961,20 +5961,20 @@ P: Preparing squashfs image...
 P: This may take a while.
 Parallel mksquashfs: Using 8 processors
 Creating 4.0 filesystem on filesystem.squashfs, block size 131072.
-[/                                                           ]     0/38195   0%[======\                                                     ]  6700/57775  11%[===========/                                                ] 11700/57775  20%[============-                                               ] 12500/57775  21%[====================|                                       ] 20500/57775  35%[===========================|                                ] 26900/57775  46%[==============================\                             ] 29600/57775  51%[==================================================\         ] 49800/57775  86%Unrecognised xattr prefix system.posix_acl_access
+[/                                                           ]     0/42944   0%[======\                                                     ]  6700/57775  11%[===========-                                                ] 11700/57775  20%[============/                                               ] 12500/57775  21%[====================-                                       ] 20500/57775  35%[==============================|                             ] 29600/57775  51%[===============================================-            ] 46300/57775  80%[==================================================|         ] 49800/57775  86%Unrecognised xattr prefix system.posix_acl_access
 Unrecognised xattr prefix system.posix_acl_default
 
-[===========================================================|] 57775/57775 100%
+[===========================================================\] 57775/57775 100%
 
 Exportable Squashfs 4.0 filesystem, xz compressed, data block size 131072
 	compressed data, compressed metadata, compressed fragments,
 	compressed xattrs, compressed ids
 	duplicates are removed
-Filesystem size 397826.98 Kbytes (388.50 Mbytes)
-	24.59% of uncompressed filesystem size (1618034.33 Kbytes)
-Inode table size 445476 bytes (435.04 Kbytes)
-	22.84% of uncompressed inode table size (1950056 bytes)
-Directory table size 497166 bytes (485.51 Kbytes)
+Filesystem size 397827.33 Kbytes (388.50 Mbytes)
+	24.59% of uncompressed filesystem size (1618035.93 Kbytes)
+Inode table size 445532 bytes (435.09 Kbytes)
+	22.85% of uncompressed inode table size (1950056 bytes)
+Directory table size 497194 bytes (485.54 Kbytes)
 	37.82% of uncompressed directory table size (1314662 bytes)
 Xattr table size 40 bytes (0.04 Kbytes)
 	100.00% of uncompressed xattr table size (40 bytes)
@@ -6021,12 +6021,76 @@ After this operation, 645 kB disk space will be freed.
 Removing squashfs-tools (1:4.5.1-1) ...
 Removing liblzo2-2:amd64 (2.10-2) ...
 Processing triggers for libc-bin (2.36-9+deb12u14) ...
-[2026-11-27 14:19:38] lb chroot_prep remove all mode-archives-binary
-[2026-11-27 14:19:38] lb chroot_archives binary remove
+[2026-11-27 15:11:10] lb chroot_prep remove all mode-archives-binary
+[2026-11-27 15:11:10] lb chroot_archives binary remove
 P: Deconfiguring file /etc/apt/sources.list
 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-Get:2 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
-Get:3 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
+Get:2 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
+Get:3 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
+Get:4 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
+Get:5 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+Get:6 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
+Get:7 http://deb.debian.org/debian bookworm/contrib amd64 Packages [53.5 kB]
+Get:8 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
+Get:9 http://deb.debian.org/debian bookworm/non-free-firmware amd64 Packages [6368 B]
+Get:10 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
+Fetched 24.7 MB in 43s (582 kB/s)
+Reading package lists...
+[2026-11-27 15:11:53] lb chroot_apt remove
+P: Deconfiguring file /etc/apt/apt.conf
+[2026-11-27 15:11:53] lb chroot_hostname remove
+P: Deconfiguring file /etc/hostname
+P: Deconfiguring file /bin/hostname
+[2026-11-27 15:11:53] lb chroot_resolv remove
+P: Deconfiguring file /etc/resolv.conf
+[2026-11-27 15:11:53] lb chroot_hosts remove
+P: Deconfiguring file /etc/hosts
+[2026-11-27 15:11:53] lb chroot_sysv-rc remove
+P: Deconfiguring file /usr/sbin/policy-rc.d
+[2026-11-27 15:11:53] lb chroot_tmpfs remove
+[2026-11-27 15:11:53] lb chroot_dpkg remove
+P: Deconfiguring file /sbin/start-stop-daemon
+[2026-11-27 15:11:53] lb chroot_debianchroot remove
+P: Deconfiguring file /etc/debian_chroot
+W: Skipping removal of chroot_debianchroot, it is not applied
+[2026-11-27 15:11:53] lb chroot_sysfs remove
+P: Begin unmounting /sys...
+[2026-11-27 15:11:53] lb chroot_selinuxfs remove
+[2026-11-27 15:11:53] lb chroot_proc remove
+P: Begin unmounting /proc...
+[2026-11-27 15:11:53] lb chroot_devpts remove
+P: Begin unmounting /dev...
+[2026-11-27 15:11:54] lb chroot_prep install all mode-archives-binary
+[2026-11-27 15:11:54] lb chroot_devpts install
+P: Begin mounting /dev...
+[2026-11-27 15:11:54] lb chroot_proc install
+P: Begin mounting /proc...
+[2026-11-27 15:11:54] lb chroot_selinuxfs install
+[2026-11-27 15:11:54] lb chroot_sysfs install
+P: Begin mounting /sys...
+[2026-11-27 15:11:54] lb chroot_debianchroot install
+P: Configuring file /etc/debian_chroot
+[2026-11-27 15:11:54] lb chroot_dpkg install
+P: Configuring file /sbin/start-stop-daemon
+dpkg-divert: warning: diverting file '/sbin/start-stop-daemon' from an Essential package with rename is dangerous, use --no-rename
+[2026-11-27 15:11:54] lb chroot_tmpfs install
+[2026-11-27 15:11:54] lb chroot_sysv-rc install
+P: Configuring file /usr/sbin/policy-rc.d
+update-alternatives: using /usr/sbin/policy-rc.d.live-build to provide /usr/sbin/policy-rc.d (policy-rc.d) in auto mode
+[2026-11-27 15:11:54] lb chroot_hosts install
+P: Configuring file /etc/hosts
+[2026-11-27 15:11:54] lb chroot_resolv install
+P: Configuring file /etc/resolv.conf
+[2026-11-27 15:11:54] lb chroot_hostname install
+P: Configuring file /etc/hostname
+P: Configuring file /bin/hostname
+[2026-11-27 15:11:54] lb chroot_apt install
+P: Configuring file /etc/apt/apt.conf
+[2026-11-27 15:11:54] lb chroot_archives binary install
+P: Configuring file /etc/apt/sources.list
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
+Get:3 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
 Get:4 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
 Get:5 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
 Get:6 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
@@ -6034,71 +6098,7 @@ Get:7 http://deb.debian.org/debian bookworm/contrib amd64 Packages [53.5 kB]
 Get:8 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
 Get:9 http://deb.debian.org/debian bookworm/non-free-firmware amd64 Packages [6368 B]
 Get:10 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 24.7 MB in 54s (461 kB/s)
-Reading package lists...
-[2026-11-27 14:20:34] lb chroot_apt remove
-P: Deconfiguring file /etc/apt/apt.conf
-[2026-11-27 14:20:34] lb chroot_hostname remove
-P: Deconfiguring file /etc/hostname
-P: Deconfiguring file /bin/hostname
-[2026-11-27 14:20:34] lb chroot_resolv remove
-P: Deconfiguring file /etc/resolv.conf
-[2026-11-27 14:20:34] lb chroot_hosts remove
-P: Deconfiguring file /etc/hosts
-[2026-11-27 14:20:34] lb chroot_sysv-rc remove
-P: Deconfiguring file /usr/sbin/policy-rc.d
-[2026-11-27 14:20:34] lb chroot_tmpfs remove
-[2026-11-27 14:20:35] lb chroot_dpkg remove
-P: Deconfiguring file /sbin/start-stop-daemon
-[2026-11-27 14:20:35] lb chroot_debianchroot remove
-P: Deconfiguring file /etc/debian_chroot
-W: Skipping removal of chroot_debianchroot, it is not applied
-[2026-11-27 14:20:35] lb chroot_sysfs remove
-P: Begin unmounting /sys...
-[2026-11-27 14:20:35] lb chroot_selinuxfs remove
-[2026-11-27 14:20:35] lb chroot_proc remove
-P: Begin unmounting /proc...
-[2026-11-27 14:20:35] lb chroot_devpts remove
-P: Begin unmounting /dev...
-[2026-11-27 14:20:36] lb chroot_prep install all mode-archives-binary
-[2026-11-27 14:20:36] lb chroot_devpts install
-P: Begin mounting /dev...
-[2026-11-27 14:20:36] lb chroot_proc install
-P: Begin mounting /proc...
-[2026-11-27 14:20:36] lb chroot_selinuxfs install
-[2026-11-27 14:20:36] lb chroot_sysfs install
-P: Begin mounting /sys...
-[2026-11-27 14:20:36] lb chroot_debianchroot install
-P: Configuring file /etc/debian_chroot
-[2026-11-27 14:20:36] lb chroot_dpkg install
-P: Configuring file /sbin/start-stop-daemon
-dpkg-divert: warning: diverting file '/sbin/start-stop-daemon' from an Essential package with rename is dangerous, use --no-rename
-[2026-11-27 14:20:36] lb chroot_tmpfs install
-[2026-11-27 14:20:37] lb chroot_sysv-rc install
-P: Configuring file /usr/sbin/policy-rc.d
-update-alternatives: using /usr/sbin/policy-rc.d.live-build to provide /usr/sbin/policy-rc.d (policy-rc.d) in auto mode
-[2026-11-27 14:20:37] lb chroot_hosts install
-P: Configuring file /etc/hosts
-[2026-11-27 14:20:37] lb chroot_resolv install
-P: Configuring file /etc/resolv.conf
-[2026-11-27 14:20:37] lb chroot_hostname install
-P: Configuring file /etc/hostname
-P: Configuring file /bin/hostname
-[2026-11-27 14:20:37] lb chroot_apt install
-P: Configuring file /etc/apt/apt.conf
-[2026-11-27 14:20:38] lb chroot_archives binary install
-P: Configuring file /etc/apt/sources.list
-Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
-Get:2 http://deb.debian.org/debian bookworm/contrib Sources [51.1 kB]
-Get:3 http://deb.debian.org/debian bookworm/main Sources [9492 kB]
-Get:4 http://deb.debian.org/debian bookworm/non-free-firmware Sources [7152 B]
-Get:5 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
-Get:6 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
-Get:7 http://deb.debian.org/debian bookworm/contrib amd64 Packages [53.5 kB]
-Get:8 http://deb.debian.org/debian bookworm/contrib Translation-en [48.4 kB]
-Get:9 http://deb.debian.org/debian bookworm/non-free-firmware amd64 Packages [6368 B]
-Get:10 http://deb.debian.org/debian bookworm/non-free-firmware Translation-en [20.9 kB]
-Fetched 24.7 MB in 2min 0s (206 kB/s)
+Fetched 24.7 MB in 44s (560 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -6123,19 +6123,19 @@ Reading state information...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:22:46] lb binary_dm-verity 
-[2026-11-27 14:22:46] lb binary_manifest 
+[2026-11-27 15:12:42] lb binary_dm-verity 
+[2026-11-27 15:12:42] lb binary_manifest 
 P: Begin creating manifest...
-[2026-11-27 14:22:46] lb binary_package-lists 
+[2026-11-27 15:12:42] lb binary_package-lists 
 P: Begin installing local package lists...
-[2026-11-27 14:22:47] lb binary_linux-image 
+[2026-11-27 15:12:42] lb binary_linux-image 
 P: Begin install linux-image...
-[2026-11-27 14:22:47] lb binary_memtest 
-[2026-11-27 14:22:47] lb binary_grub-legacy 
-[2026-11-27 14:22:47] lb binary_grub-pc 
-[2026-11-27 14:22:47] lb binary_grub_cfg 
+[2026-11-27 15:12:42] lb binary_memtest 
+[2026-11-27 15:12:42] lb binary_grub-legacy 
+[2026-11-27 15:12:42] lb binary_grub-pc 
+[2026-11-27 15:12:42] lb binary_grub_cfg 
 P: Begin installing config for grub-pc and/or grub-efi, and loopback support...
-[2026-11-27 14:22:47] lb binary_syslinux 
+[2026-11-27 15:12:42] lb binary_syslinux 
 P: Begin installing syslinux...
 Reading package lists...
 Building dependency tree...
@@ -6149,7 +6149,7 @@ Need to get 1347 kB of archives.
 After this operation, 3794 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian bookworm/main amd64 isolinux all 3:6.04~git20190206.bf6db5b4+dfsg1-3 [108 kB]
 Get:2 http://deb.debian.org/debian bookworm/main amd64 syslinux-common all 3:6.04~git20190206.bf6db5b4+dfsg1-3 [1238 kB]
-Fetched 1347 kB in 10s (141 kB/s)
+Fetched 1347 kB in 2s (555 kB/s)
 E: Can not write log (Is /dev/pts mounted?) - posix_openpt (2: No such file or directory)
 Selecting previously unselected package isolinux.
 (Reading database ... 53709 files and directories currently installed.)
@@ -6174,15 +6174,15 @@ E: Can not write log (Is /dev/pts mounted?) - posix_openpt (2: No such file or d
 (Reading database ... 53941 files and directories currently installed.)
 Removing isolinux (3:6.04~git20190206.bf6db5b4+dfsg1-3) ...
 Removing syslinux-common (3:6.04~git20190206.bf6db5b4+dfsg1-3) ...
-[2026-11-27 14:23:02] lb binary_disk 
+[2026-11-27 15:12:47] lb binary_disk 
 P: Begin installing disk information...
-[2026-11-27 14:23:02] lb binary_loadlin 
-[2026-11-27 14:23:02] lb binary_win32-loader 
-[2026-11-27 14:23:02] lb binary_includes 
+[2026-11-27 15:12:47] lb binary_loadlin 
+[2026-11-27 15:12:47] lb binary_win32-loader 
+[2026-11-27 15:12:47] lb binary_includes 
 P: Begin copying binary includes...
 0 blocks
-[2026-11-27 14:23:02] lb binary_grub-efi 
-[2026-11-27 14:23:02] lb binary_bootloader_splash 
+[2026-11-27 15:12:47] lb binary_grub-efi 
+[2026-11-27 15:12:47] lb binary_bootloader_splash 
 P: Begin preparing the bootloader splash image...
 Reading package lists...
 Building dependency tree...
@@ -6248,7 +6248,7 @@ Get:35 http://deb.debian.org/debian bookworm/main amd64 libpangocairo-1.0-0 amd6
 Get:36 http://deb.debian.org/debian bookworm/main amd64 librsvg2-2 amd64 2.54.7+dfsg-1~deb12u1 [2620 kB]
 Get:37 http://deb.debian.org/debian bookworm/main amd64 librsvg2-bin amd64 2.54.7+dfsg-1~deb12u1 [1584 kB]
 Preconfiguring packages ...
-Fetched 15.5 MB in 33s (467 kB/s)
+Fetched 15.5 MB in 29s (535 kB/s)
 E: Can not write log (Is /dev/pts mounted?) - posix_openpt (2: No such file or directory)
 Selecting previously unselected package fonts-dejavu-core.
 (Reading database ... 53709 files and directories currently installed.)
@@ -6468,11 +6468,11 @@ Purging configuration files for fontconfig-config (2.14.1-4) ...
 Purging configuration files for shared-mime-info (2.2-1) ...
 Purging configuration files for fonts-dejavu-core (2.37-6) ...
 Purging configuration files for libgdk-pixbuf-2.0-0:amd64 (2.42.10+dfsg-1+deb12u4) ...
-[2026-11-27 14:23:59] lb binary_hooks 
+[2026-11-27 15:13:31] lb binary_hooks 
 P: Begin executing hooks...
-[2026-11-27 14:23:59] lb binary_checksums 
+[2026-11-27 15:13:31] lb binary_checksums 
 P: Begin creating binary sha256sum.txt...
-[2026-11-27 14:24:02] lb binary_iso 
+[2026-11-27 15:13:32] lb binary_iso 
 P: Begin building binary iso image...
 Reading package lists...
 Building dependency tree...
@@ -6493,7 +6493,7 @@ Get:2 http://deb.debian.org/debian bookworm/main amd64 libjte2 amd64 1.22-3 [30.
 Get:3 http://deb.debian.org/debian bookworm/main amd64 libisofs6 amd64 1.5.4-1 [209 kB]
 Get:4 http://deb.debian.org/debian bookworm/main amd64 libisoburn1 amd64 1.5.4-4 [401 kB]
 Get:5 http://deb.debian.org/debian bookworm/main amd64 xorriso amd64 1.5.4-4 [322 kB]
-Fetched 1128 kB in 2s (525 kB/s)
+Fetched 1128 kB in 2s (611 kB/s)
 E: Can not write log (Is /dev/pts mounted?) - posix_openpt (2: No such file or directory)
 Selecting previously unselected package isolinux.
 (Reading database ... 53719 files and directories currently installed.)
@@ -6523,11 +6523,11 @@ Setting up xorriso (1.5.4-4) ...
 Processing triggers for libc-bin (2.36-9+deb12u14) ...
 xorriso 1.5.4 : RockRidge filesystem manipulator, libburnia project.
 
-xorriso : NOTE : Environment variable SOURCE_DATE_EPOCH encountered with value 1795762416
+xorriso : NOTE : Environment variable SOURCE_DATE_EPOCH encountered with value 1795765890
 Drive current: -outdev 'stdio:openbox-image-amd64.hybrid.iso'
 Media current: stdio file, overwriteable
 Media status : is blank
-Media summary: 0 sessions, 0 data blocks, 0 data, 3119m free
+Media summary: 0 sessions, 0 data blocks, 0 data, 3126m free
 xorriso : NOTE : -as mkisofs: Ignored option '-cache-inodes'
 xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
 Added to ISO image: directory '/'='/binary'
@@ -6535,8 +6535,8 @@ xorriso : UPDATE :      35 files added in 1 seconds
 xorriso : UPDATE :      35 files added in 1 seconds
 xorriso : NOTE : Copying to System Area: 432 bytes from file '/usr/lib/ISOLINUX/isohdpfx.bin'
 libisofs: NOTE : Aligned image size to cylinder size by 262 blocks
-xorriso : UPDATE :  9.27% done
-xorriso : UPDATE :  70.42% done
+xorriso : UPDATE :  11.38% done
+xorriso : UPDATE :  83.92% done
 ISO image produced: 221184 sectors
 Written to medium : 221184 sectors at LBA 0
 Writing to 'stdio:openbox-image-amd64.hybrid.iso' completed successfully.
@@ -6560,33 +6560,33 @@ Removing libburn4:amd64 (1.5.4-1) ...
 Removing libisofs6:amd64 (1.5.4-1) ...
 Removing libjte2:amd64 (1.22-3) ...
 Processing triggers for libc-bin (2.36-9+deb12u14) ...
-[2026-11-27 14:24:12] lb binary_onie 
-[2026-11-27 14:24:12] lb binary_netboot 
-[2026-11-27 14:24:12] lb binary_tar 
-[2026-11-27 14:24:12] lb binary_hdd 
-[2026-11-27 14:24:12] lb binary_zsync 
-[2026-11-27 14:24:12] lb chroot_prep remove dpkg tmpfs sysv-rc hosts resolv hostname apt
-[2026-11-27 14:24:12] lb chroot_apt remove
+[2026-11-27 15:13:38] lb binary_onie 
+[2026-11-27 15:13:38] lb binary_netboot 
+[2026-11-27 15:13:38] lb binary_tar 
+[2026-11-27 15:13:39] lb binary_hdd 
+[2026-11-27 15:13:39] lb binary_zsync 
+[2026-11-27 15:13:39] lb chroot_prep remove dpkg tmpfs sysv-rc hosts resolv hostname apt
+[2026-11-27 15:13:39] lb chroot_apt remove
 P: Deconfiguring file /etc/apt/apt.conf
-[2026-11-27 14:24:13] lb chroot_hostname remove
+[2026-11-27 15:13:39] lb chroot_hostname remove
 P: Deconfiguring file /etc/hostname
 P: Deconfiguring file /bin/hostname
-[2026-11-27 14:24:13] lb chroot_resolv remove
+[2026-11-27 15:13:39] lb chroot_resolv remove
 P: Deconfiguring file /etc/resolv.conf
-[2026-11-27 14:24:13] lb chroot_hosts remove
+[2026-11-27 15:13:39] lb chroot_hosts remove
 P: Deconfiguring file /etc/hosts
-[2026-11-27 14:24:13] lb chroot_sysv-rc remove
+[2026-11-27 15:13:39] lb chroot_sysv-rc remove
 P: Deconfiguring file /usr/sbin/policy-rc.d
-[2026-11-27 14:24:13] lb chroot_tmpfs remove
-[2026-11-27 14:24:13] lb chroot_dpkg remove
+[2026-11-27 15:13:39] lb chroot_tmpfs remove
+[2026-11-27 15:13:39] lb chroot_dpkg remove
 P: Deconfiguring file /sbin/start-stop-daemon
-[2026-11-27 14:24:14] lb chroot_prep remove devpts proc selinuxfs sysfs
-[2026-11-27 14:24:14] lb chroot_sysfs remove
+[2026-11-27 15:13:39] lb chroot_prep remove devpts proc selinuxfs sysfs
+[2026-11-27 15:13:39] lb chroot_sysfs remove
 P: Begin unmounting /sys...
-[2026-11-27 14:24:14] lb chroot_selinuxfs remove
-[2026-11-27 14:24:14] lb chroot_proc remove
+[2026-11-27 15:13:39] lb chroot_selinuxfs remove
+[2026-11-27 15:13:39] lb chroot_proc remove
 P: Begin unmounting /proc...
-[2026-11-27 14:24:14] lb chroot_devpts remove
+[2026-11-27 15:13:39] lb chroot_devpts remove
 P: Begin unmounting /dev...
 P: Binary stage completed
 P: Begin unmounting filesystems...
@@ -6594,6 +6594,6 @@ P: Saving caches...
 Reading package lists...
 Building dependency tree...
 Reading state information...
-[2026-11-27 14:24:15] lb source 
+[2026-11-27 15:13:39] lb source 
 P: Source stage disabled, skipping
 P: Build completed successfully
