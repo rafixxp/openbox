@@ -1,10 +1,5 @@
 name: Build & Release ISO
 
-on:
-  push:
-    tags:
-      - 'v*'
-
 jobs:
   build:
     runs-on: ubuntu-latest
