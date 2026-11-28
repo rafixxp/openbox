@@ -30,7 +30,8 @@ jobs:
             mtools \
             git \
             devscripts \
-            debhelper
+            debhelper \
+            po4a
 
       - name: 📦 Install Live-Build terbaru dari Salsa
         run: |
