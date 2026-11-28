@@ -16,11 +16,10 @@ jobs:
       - name: 📥 Checkout Repository
         uses: actions/checkout@v4
 
-      - name: 🔧 Install Live-Build
+      - name: 🔧 Install Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            live-build \
             cdebootstrap \
             squashfs-tools \
             xorriso \
@@ -28,17 +27,40 @@ jobs:
             syslinux-efi \
             grub-pc-bin \
             grub-efi-amd64-bin \
-            mtools
+            mtools \
+            git \
+            devscripts \
+            debhelper
 
-      - name: 🧹 Fix sources security debian
+      - name: 📦 Install Live-Build terbaru dari Salsa
+        run: |
+          sudo apt-get remove -y live-build || true
+          git clone https://salsa.debian.org/live-team/live-build.git /tmp/live-build
+          cd /tmp/live-build
+          sudo make install
+          echo "✅ Live-build versi: $(lb --version)"
+
+      - name: 🧹 Clean build sebelumnya
         run: |
           sudo lb clean --purge || true
-          
-          find config/ -type f | xargs grep -l "security.debian.org" 2>/dev/null | while read f; do
-            echo "Fix file: $f"
-            sudo sed -i 's|http://security.debian.org bookworm/updates|http://security.debian.org/debian-security bookworm-security|g' "$f"
-          done
-          
+
+      - name: 📝 Setup auto/config
+        run: |
+          mkdir -p auto
+          cat > auto/config << 'EOF'
+          #!/bin/sh
+          lb config noauto \
+            --distribution bookworm \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --mirror-bootstrap http://deb.debian.org/debian \
+            --mirror-chroot http://deb.debian.org/debian \
+            --mirror-binary http://deb.debian.org/debian \
+            --security false \
+            --updates false \
+            "${@}"
+          EOF
+          chmod +x auto/config
+
       - name: 🏗️ Configure & Build ISO
         run: |
           sudo lb config
