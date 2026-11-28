@@ -1,8 +1,13 @@
 name: Build & Release ISO
 
 on:
-  workflow_dispatch: 
-  
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release ISO CubeSH'
+        required: true
+        default: 'v1.0.0'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,25 +39,16 @@ jobs:
       - name: ✏️ Rename ISO otomatis
         id: rename_iso
         run: |
-          # Ambil versi dari tag, misal v1.0.0
-          VERSION="${{ github.ref_name }}"
-
-          # Ambil tanggal build hari ini
+          VERSION="${{ github.event.inputs.version }}"
           BUILD_DATE=$(date +%Y%m%d)
-
-          # Format nama baru
           ISO_NAME="cubesh-${VERSION}-${BUILD_DATE}-amd64.iso"
 
-          # Cari ISO hasil build (biasanya di root atau binary/)
           ORIGINAL_ISO=$(find . -maxdepth 2 -name "*.iso" | head -1)
 
           echo "ISO ditemukan: $ORIGINAL_ISO"
           echo "Rename ke: $ISO_NAME"
 
-          # Rename
           mv "$ORIGINAL_ISO" "$ISO_NAME"
-
-          # Simpan nama ISO ke output supaya bisa dipakai step berikutnya
           echo "iso_name=$ISO_NAME" >> $GITHUB_OUTPUT
 
       - name: 🔍 Verifikasi ISO
@@ -60,11 +56,21 @@ jobs:
           ls -lh *.iso
           echo "ISO siap: ${{ steps.rename_iso.outputs.iso_name }}"
 
+      - name: 🏷️ Buat Tag otomatis
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git tag ${{ github.event.inputs.version }} || true
+          git push origin ${{ github.event.inputs.version }} || true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: 📦 Upload ke GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          name: "CubeSH ${{ github.ref_name }}"
+          tag_name: ${{ github.event.inputs.version }}
+          name: "CubeSH ${{ github.event.inputs.version }}"
           files: ${{ steps.rename_iso.outputs.iso_name }}
           generate_release_notes: true
         env:
-          GITHUB_TOKEN: ${{ secrets.TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
