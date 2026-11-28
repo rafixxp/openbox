@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'CubeSH Releases'
+        description: 'Versi ISO (contoh: v1.0.0)'
         required: true
         default: 'v1.0.0'
 
@@ -30,6 +30,23 @@ jobs:
             grub-efi-amd64-bin \
             mtools
 
+      - name: 📝 Setup auto/config
+        run: |
+          mkdir -p auto
+          cat > auto/config << 'EOF'
+          #!/bin/sh
+          lb config noauto \
+            --distribution bookworm \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --mirror-bootstrap http://deb.debian.org/debian \
+            --mirror-chroot http://deb.debian.org/debian \
+            --mirror-binary http://deb.debian.org/debian \
+            --security false \
+            --updates false \
+            "${@}"
+          EOF
+          chmod +x auto/config
+
       - name: 🏗️ Configure & Build ISO
         run: |
           sudo lb config
@@ -44,6 +61,11 @@ jobs:
           ISO_NAME="cubesh-${VERSION}-${BUILD_DATE}-amd64.iso"
 
           ORIGINAL_ISO=$(find . -maxdepth 2 -name "*.iso" | head -1)
+
+          if [ -z "$ORIGINAL_ISO" ]; then
+            echo "❌ ISO tidak ditemukan!"
+            exit 1
+          fi
 
           echo "ISO ditemukan: $ORIGINAL_ISO"
           echo "Rename ke: $ISO_NAME"
