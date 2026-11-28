@@ -31,7 +31,8 @@ jobs:
             git \
             devscripts \
             debhelper \
-            po4a
+            po4a \
+            debootstrap
 
       - name: 📦 Install Live-Build terbaru dari Salsa
         run: |
