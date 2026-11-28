@@ -1,0 +1,76 @@
+name: Build & Release ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'CubeSH Releases'
+        required: true
+        default: 'v1.0.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Install Live-Build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            live-build \
+            cdebootstrap \
+            squashfs-tools \
+            xorriso \
+            isolinux \
+            syslinux-efi \
+            grub-pc-bin \
+            grub-efi-amd64-bin \
+            mtools
+
+      - name: 🏗️ Configure & Build ISO
+        run: |
+          sudo lb config
+          sudo lb build
+        timeout-minutes: 60
+
+      - name: ✏️ Rename ISO otomatis
+        id: rename_iso
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          BUILD_DATE=$(date +%Y%m%d)
+          ISO_NAME="cubesh-${VERSION}-${BUILD_DATE}-amd64.iso"
+
+          ORIGINAL_ISO=$(find . -maxdepth 2 -name "*.iso" | head -1)
+
+          echo "ISO ditemukan: $ORIGINAL_ISO"
+          echo "Rename ke: $ISO_NAME"
+
+          mv "$ORIGINAL_ISO" "$ISO_NAME"
+          echo "iso_name=$ISO_NAME" >> $GITHUB_OUTPUT
+
+      - name: 🔍 Verifikasi ISO
+        run: |
+          ls -lh *.iso
+          echo "ISO siap: ${{ steps.rename_iso.outputs.iso_name }}"
+
+      - name: 🏷️ Buat Tag otomatis
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git tag ${{ github.event.inputs.version }} || true
+          git push origin ${{ github.event.inputs.version }} || true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 📦 Upload ke GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.version }}
+          name: "CubeSH ${{ github.event.inputs.version }}"
+          files: ${{ steps.rename_iso.outputs.iso_name }}
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
