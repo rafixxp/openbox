@@ -1,8 +1,0 @@
-Port 22
-PermitEmptyPassword yes
-PasswordAuthentication yes
-PubkeyAuthentication yes
-UsePAM yes
-PrintMotd no
-AcceptEnv LANG LC_*
-Subsystem sftp /usr/lib/openssh/sftp-server

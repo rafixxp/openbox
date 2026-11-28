@@ -1,0 +1,72 @@
+name: Build & Release ISO
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Install Live-Build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            live-build \
+            cdebootstrap \
+            squashfs-tools \
+            xorriso \
+            isolinux \
+            syslinux-efi \
+            grub-pc-bin \
+            grub-efi-amd64-bin \
+            mtools
+
+      - name: 🏗️ Configure & Build ISO
+        run: |
+          sudo lb config
+          sudo lb build
+        timeout-minutes: 60
+
+      - name: ✏️ Rename ISO otomatis
+        id: rename_iso
+        run: |
+          # Ambil versi dari tag, misal v1.0.0
+          VERSION="${{ github.ref_name }}"
+
+          # Ambil tanggal build hari ini
+          BUILD_DATE=$(date +%Y%m%d)
+
+          # Format nama baru
+          ISO_NAME="cubesh-${VERSION}-${BUILD_DATE}-amd64.iso"
+
+          # Cari ISO hasil build (biasanya di root atau binary/)
+          ORIGINAL_ISO=$(find . -maxdepth 2 -name "*.iso" | head -1)
+
+          echo "ISO ditemukan: $ORIGINAL_ISO"
+          echo "Rename ke: $ISO_NAME"
+
+          # Rename
+          mv "$ORIGINAL_ISO" "$ISO_NAME"
+
+          # Simpan nama ISO ke output supaya bisa dipakai step berikutnya
+          echo "iso_name=$ISO_NAME" >> $GITHUB_OUTPUT
+
+      - name: 🔍 Verifikasi ISO
+        run: |
+          ls -lh *.iso
+          echo "ISO siap: ${{ steps.rename_iso.outputs.iso_name }}"
+
+      - name: 📦 Upload ke GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "CubeSH ${{ github.ref_name }}"
+          files: ${{ steps.rename_iso.outputs.iso_name }}
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
