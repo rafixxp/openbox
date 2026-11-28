@@ -46,9 +46,18 @@ jobs:
             "${@}"
           EOF
           chmod +x auto/config
-
+      - name: 🧹 Fix sources security debian
+        run: |
+          sudo lb clean --purge || true
+          
+          find config/ -type f | xargs grep -l "security.debian.org" 2>/dev/null | while read f; do
+            echo "Fix file: $f"
+            sudo sed -i 's|http://security.debian.org bookworm/updates|http://security.debian.org/debian-security bookworm-security|g' "$f"
+          done
+          
       - name: 🏗️ Configure & Build ISO
         run: |
+          sudo lb clean --purge || true
           sudo lb config
           sudo lb build
         timeout-minutes: 60
