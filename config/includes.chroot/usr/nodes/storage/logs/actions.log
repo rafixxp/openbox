@@ -163,3 +163,5 @@
 {"ts":"2026-11-27T06:42:52.766Z","user":"rafiahfa","ip":"127.0.0.1","action":"files.browse","method":"GET","path":"/api/files/browse?path=etc%2F&root=%2F","target":"etc/","status":200,"ok":true,"durationMs":51}
 {"ts":"2026-11-27T06:43:04.476Z","user":"rafiahfa","ip":"127.0.0.1","action":"files.browse","method":"GET","path":"/api/files/browse?path=%2F&root=%2Fvar%2Fwww%2Fhadir%2Fpublic","target":"/","status":200,"ok":true,"durationMs":10}
 {"ts":"2026-11-27T06:43:33.134Z","user":"rafiahfa","ip":"127.0.0.1","action":"files.browse","method":"GET","path":"/api/files/browse?path=%2F&root=%2Fvar%2Fwww%2Fhadir%2Fpublic","target":"/","status":200,"ok":true,"durationMs":8}
+{"ts":"2026-12-02T15:22:25.465Z","user":"rafiahfa","ip":"127.0.0.1","action":"files.browse","method":"GET","path":"/api/files/browse?path=etc%2F&root=%2F","target":"etc/","status":200,"ok":true,"durationMs":72}
+{"ts":"2026-12-02T16:08:58.251Z","user":"rafiahfa","ip":"127.0.0.1","action":"files.browse","method":"GET","path":"/api/files/browse?path=etc%2F&root=%2F","target":"etc/","status":200,"ok":true,"durationMs":130}

@@ -3301,13 +3301,14 @@ async function renderDbHome(el) {
         <div class="card-body">
           <div class="field"><label>Host</label><input class="input" id="dbc-host" value="${esc(cfg?.host || '')}" placeholder="kosongkan = socket default"></div>
           <div class="field"><label>Username</label><input class="input" id="dbc-user" value="${esc(cfg?.username || '')}" placeholder="root"></div>
-          <div class="field"><label>Password</label><input class="input" id="dbc-pass" type="password" value="${esc(cfg?.password || '')}" autocomplete="new-password" placeholder="kosongkan = tanpa password"></div>
+          <div class="field"><label>Password</label><input class="input" id="dbc-pass" type="password" autocomplete="new-password" placeholder="${cfg?.hasPassword ? 'kosongkan untuk mempertahankan password tersimpan' : 'kosongkan bila tidak ada password'}"></div>
+          ${cfg?.hasPassword ? '<div class="field"><label class="checkline"><input type="checkbox" id="dbc-keep-pass" checked> Pertahankan password tersimpan jika kolom password kosong</label></div>' : ''}
           <div class="field"><label>Database</label><input class="input mono" id="dbc-db" value="${esc(cfg?.database || '')}" placeholder="nama_database"></div>
           <div style="display:flex;gap:8px">
             <button class="btn btn-primary" id="dbc-save">Simpan &amp; Uji</button>
             ${cfg ? '<button class="btn btn-danger" id="dbc-clear">Hapus Konfigurasi</button>' : ''}
           </div>
-          <p class="muted" style="font-size:12px;margin:8px 0 0">Kredensial disimpan di server. Setiap user biasa memakai kredensial akunnya dan bisa memiliki banyak database.</p>
+          <p class="muted" style="font-size:12px;margin:8px 0 0">Kredensial disimpan di server. Koneksi akan diuji sebelum konfigurasi disimpan.</p>
         </div>
       </div>` : ''}`;
 
@@ -3323,6 +3324,7 @@ async function renderDbHome(el) {
         username: $('#dbc-user').value.trim(),
         password: $('#dbc-pass').value,
         database: $('#dbc-db').value.trim(),
+        keepPassword: $('#dbc-keep-pass')?.checked === true,
       });
       if (!result.connected && result.error) toast(result.error, 'error');
       else toast('Konfigurasi database disimpan');
@@ -3686,18 +3688,124 @@ async function renderDbRecords(el, db, table) {
   loadRows();
 }
 
-function renderPhpMyAdmin(el) {
-  const pmaUrl = `${location.protocol}//${location.hostname}/phpmyadmin`;
+async function renderPhpMyAdmin(el) {
+  el.innerHTML = `<div class="card"><div class="empty"><span class="spinner"></span>&nbsp; Menghubungkan ke database...</div></div>`;
+  let connection;
+  try {
+    connection = await api('/api/database');
+  } catch (e) {
+    el.innerHTML = `<div class="card"><div class="empty" style="color:var(--danger)">${esc(e.message)}</div></div>`;
+    return;
+  }
+
+  if (!connection.connected) {
+    el.innerHTML = `<div class="card"><div class="card-body">
+      <div class="badge badge-danger">Database belum terhubung</div>
+      <p class="muted">${esc(connection.error || 'Periksa konfigurasi dan layanan MariaDB.')}</p>
+      <a class="btn btn-primary" href="#database">Buka pengaturan database</a>
+    </div></div>`;
+    return;
+  }
+
+  let databaseData;
+  try {
+    databaseData = await api('/api/database/databases');
+  } catch (e) {
+    el.innerHTML = `<div class="card"><div class="empty" style="color:var(--danger)">${esc(e.message)}</div></div>`;
+    return;
+  }
+
+  const databases = databaseData.databases.filter((item) => DB_NAME_RE.test(item.name));
+  if (!databases.length) {
+    el.innerHTML = `<div class="card"><div class="card-body">
+      <p class="muted">Belum ada database yang dapat diakses.</p>
+      <a class="btn btn-primary" href="#database">Kelola database</a>
+    </div></div>`;
+    return;
+  }
+
+  const options = databases.map((item) =>
+    `<option value="${esc(item.name)}">${esc(item.name)}${item.system ? ' (system)' : ''}</option>`
+  ).join('');
   el.innerHTML = `
     <div class="card">
-      <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-        <div>
-          <div style="font-weight:600;font-size:15px">Akses phpMyAdmin</div>
-          <p class="muted" style="font-size:12px;margin:6px 0 0">Buka phpMyAdmin yang dipetakan di web server pada path <span class="mono">/phpmyadmin</span>.</p>
-        </div>
-        <a class="btn btn-primary" href="${esc(pmaUrl)}" target="_blank" rel="noopener">${SI.globe} Buka phpMyAdmin</a>
+      <div class="card-header"><span class="card-title">CubeSH Database Manager</span>
+        <span class="badge badge-success">terhubung</span>
       </div>
+      <div class="card-body">
+        <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+          <div class="field" style="min-width:220px;flex:1;margin:0">
+            <label for="pma-database">Database</label>
+            <select class="input mono" id="pma-database">${options}</select>
+          </div>
+          <a class="btn" id="pma-browse" href="#/db/${encodeURIComponent(databases[0].name)}">Jelajahi tabel</a>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="pma-sql">SQL query <span class="muted">(Ctrl + Enter untuk menjalankan)</span></label>
+          <textarea class="input mono" id="pma-sql" spellcheck="false" style="min-height:180px">SHOW TABLES;</textarea>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-primary" id="pma-run">Jalankan query</button>
+          <button class="btn" id="pma-clear">Bersihkan hasil</button>
+          <span class="muted" style="font-size:12px">Satu statement per eksekusi. Hasil dibatasi 200 baris.</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-header"><span class="card-title">Hasil</span></div>
+      <div class="card-body" id="pma-result"><div class="empty">Jalankan query untuk melihat hasil.</div></div>
     </div>`;
+
+  const select = $('#pma-database', el);
+  const sql = $('#pma-sql', el);
+  const browse = $('#pma-browse', el);
+  const run = $('#pma-run', el);
+  const result = $('#pma-result', el);
+
+  select.addEventListener('change', () => {
+    const name = select.value;
+    browse.href = `#/db/${encodeURIComponent(name)}`;
+    sql.value = 'SHOW TABLES;';
+  });
+  $('#pma-clear', el).addEventListener('click', () => {
+    result.innerHTML = '<div class="empty">Hasil dibersihkan.</div>';
+  });
+
+  async function executeQuery() {
+    const db = select.value;
+    const statement = sql.value.trim();
+    if (!statement) return toast('Query SQL wajib diisi', 'error');
+    run.disabled = true;
+    run.textContent = 'Menjalankan...';
+    result.innerHTML = '<div class="empty"><span class="spinner"></span>&nbsp; Query sedang dijalankan...</div>';
+    try {
+      const data = await dbAction(`/api/database/databases/${encodeURIComponent(db)}/query`, 'POST', { sql: statement });
+      const columns = data.columns || [];
+      const rows = data.rows || [];
+      result.innerHTML = `
+        <p class="muted" style="margin:0 0 10px">${esc(data.message || 'Query berhasil')}${data.truncated ? ' — hasil dipotong menjadi 200 baris' : ''}</p>
+        ${columns.length ? `<div class="table-scroll"><table>
+          <thead><tr>${columns.map((column) => `<th class="mono">${esc(column)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map((row) => `<tr>${columns.map((_, index) => {
+            const value = row[index];
+            return `<td class="mono">${value === null ? '<span class="muted">NULL</span>' : esc(value)}</td>`;
+          }).join('')}</tr>`).join('')}</tbody>
+        </table></div>` : ''}`;
+    } catch (e) {
+      result.innerHTML = `<div class="empty" style="color:var(--danger)">${esc(e.message)}</div>`;
+    } finally {
+      run.disabled = false;
+      run.textContent = 'Jalankan query';
+    }
+  }
+
+  run.addEventListener('click', executeQuery);
+  sql.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault();
+      executeQuery();
+    }
+  });
 }
 
 /* ============ ROUTER ============ */
@@ -3707,7 +3815,7 @@ const ROUTES = {
   services: { title: 'Layanan', eyebrow: 'Server', render: renderServices },
   sites: { title: 'Daftar Situs', eyebrow: 'Server', render: renderSites },
   database: { title: 'Database', eyebrow: 'Server', render: renderDashboard }, /* di-handle custom di navigate() */
-  phpmyadmin: { title: 'phpMyAdmin', eyebrow: 'Server', render: renderPhpMyAdmin },
+  phpmyadmin: { title: 'Database Manager', eyebrow: 'Server', render: renderPhpMyAdmin },
   terminal: { title: 'Terminal', eyebrow: 'Server', render: renderTerminal },
   account: { title: 'Akun Saya', eyebrow: 'Akun', render: renderAccount },
   akun: { title: 'Manajemen Akun', eyebrow: 'Akun', render: renderManageAccounts },
@@ -3719,7 +3827,7 @@ const PAGE_SUBTITLES = {
   services: 'Pantau dan kendalikan layanan sistem',
   sites: 'Kelola situs dan konfigurasi web',
   database: 'Kelola database dan tabel',
-  phpmyadmin: 'Kelola database melalui phpMyAdmin',
+  phpmyadmin: 'Jelajahi database dan jalankan query SQL',
   terminal: 'Akses terminal server secara langsung',
   account: 'Kelola profil dan preferensi akun',
   akun: 'Kelola akun pengguna Linux',

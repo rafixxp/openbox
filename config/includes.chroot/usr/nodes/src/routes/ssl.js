@@ -3,6 +3,8 @@ const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
 const { execFile } = require('child_process');
+const os = require('os');
+const crypto = require('crypto');
 const auth = require('../auth');
 const policy = require('../policy');
 const ownership = require('../site-ownership');
@@ -74,7 +76,7 @@ function nginxSslStatus(content, domain, paths) {
   const listenLines = scope.match(/^\s*listen\s+[^;]+;/gm) || [];
   const certificate = certMatch ? certMatch[1].trim() : null;
   const keyFile = keyMatch ? keyMatch[1].trim() : null;
-  const listenSsl = listenLines.some((line) => /\bssl\b/.test(line));
+  const listenSsl = listenLines.some((line) => /\bssl\b/.test(line) && /(?:^|[\s\]:])443(?:\s|;|$)/.test(line));
   return {
     hasSsl: !!(certificate && keyFile),
     certificate,
@@ -151,8 +153,39 @@ function patchSslConfig(content, domain, paths) {
     if (anchorMatch) body = body.replace(anchor, (line) => `${line}\n${lines}`);
     else body = body.replace('{', (brace) => `${brace}\n${lines}`);
   }
-  body = body.replace(/^(\s*listen\s+[^;]+);/gm, (line, head) => (/\bssl\b/.test(head) ? line : `${head} ssl;`));
+  let hasHttpsListener = false;
+  body = body.replace(/^(\s*listen\s+[^;]+);/gm, (line, head) => {
+    if (/(?:^|[\s\]:])80(?:\s|$)/.test(head)) {
+      return `${head.replace(/\s+ssl\b/g, '')};`;
+    }
+    if (!/(?:^|[\s\]:])443(?:\s|$)/.test(head)) return line;
+    hasHttpsListener = true;
+    return /\bssl\b/.test(head) ? line : `${head} ssl;`;
+  });
+  if (!hasHttpsListener) {
+    body = body.replace('{', (brace) => `${brace}\n${indent}listen 443 ssl;`);
+  }
   return content.slice(0, block.start) + body + content.slice(block.end);
+}
+
+async function writeNginxConfig(file, content) {
+  if (isRoot()) {
+    await fsp.writeFile(file, content, 'utf8');
+    return;
+  }
+
+  const tempFile = path.join(os.tmpdir(), `cubesh-nginx-${process.pid}-${crypto.randomBytes(8).toString('hex')}`);
+  try {
+    await fsp.writeFile(tempFile, content, { encoding: 'utf8', mode: 0o600 });
+    const copied = await execPriv('cp', ['--', tempFile, file]);
+    if (copied.code !== 0) {
+      throw new Error(((copied.stderr || copied.stdout) || 'Perintah sudo cp gagal').trim());
+    }
+  } finally {
+    await fsp.unlink(tempFile).catch((err) => {
+      if (err.code !== 'ENOENT') throw err;
+    });
+  }
 }
 
 async function applySslConfig(req, { file, domain, certName, certFile, keyFile }) {
@@ -185,7 +218,7 @@ async function applySslConfig(req, { file, domain, certName, certFile, keyFile }
     return { ok: true, changed: false, state, output: 'Konfigurasi nginx sudah memakai sertifikat ini.' };
   }
 
-  try { await fsp.writeFile(file, patched, 'utf8'); }
+  try { await writeNginxConfig(file, patched); }
   catch (err) {
     const hint = err.code === 'EACCES' || err.code === 'EPERM' ? ' (jalankan panel sebagai root)' : '';
     return { ok: false, status: 400, error: `Gagal menulis konfigurasi: ${err.message}${hint}` };
@@ -194,7 +227,17 @@ async function applySslConfig(req, { file, domain, certName, certFile, keyFile }
   const test = await execPriv('nginx', ['-t'], { timeout: 30000 });
   const testOutput = ((test.stdout || '') + '\n' + (test.stderr || '')).trim();
   if (test.code !== 0) {
-    await fsp.writeFile(file, original, 'utf8').catch(() => {});
+    try {
+      await writeNginxConfig(file, original);
+    } catch (restoreError) {
+      return {
+        ok: false,
+        status: 500,
+        error: `Konfigurasi nginx tidak valid dan pemulihan file gagal: ${restoreError.message}`,
+        output: testOutput,
+        changed: true
+      };
+    }
     return { ok: false, status: 400, error: `Konfigurasi nginx tidak valid: ${testOutput}`, output: testOutput, changed: false };
   }
 
@@ -202,6 +245,7 @@ async function applySslConfig(req, { file, domain, certName, certFile, keyFile }
   const reloadOutput = ((reload.stdout || '') + '\n' + (reload.stderr || '')).trim();
   return {
     ok: reload.code === 0,
+    status: reload.code === 0 ? 200 : 502,
     changed: true,
     state,
     output: [testOutput, reloadOutput].filter(Boolean).join('\n'),
@@ -303,7 +347,7 @@ router.post('/issue', auth.requirePermission('sites'), async (req, res) => {
   const domain = String(req.body.domain || '').trim();
   const email = String(req.body.email || '').trim();
   const file = String(req.body.file || '').trim();
-  if (!domain || !/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(domain)) {
+  if (!isValidDomain(domain)) {
     return res.status(400).json({ error: 'Domain tidak valid' });
   }
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
@@ -401,7 +445,8 @@ async function issueWithOpenssl(domain) {
     };
   }
   const args = ['req', '-x509', '-nodes', '-days', '365', '-newkey', 'rsa:2048',
-    '-keyout', keyFile, '-out', certFile, '-subj', `/CN=${domain}`];
+    '-keyout', keyFile, '-out', certFile, '-subj', `/CN=${domain}`,
+    '-addext', `subjectAltName=DNS:${domain}`];
   const result = await execPriv('openssl', args, { timeout: 120000 });
   return {
     ok: result.code === 0,
@@ -409,6 +454,15 @@ async function issueWithOpenssl(domain) {
     keyFile,
     output: ((result.stdout || '') + '\n' + (result.stderr || '')).trim()
   };
+}
+
+function isValidDomain(domain) {
+  if (typeof domain !== 'string' || domain.length > 253) return false;
+  const labels = domain.split('.');
+  return labels.length >= 2 && labels.every((label) =>
+    label.length >= 1 && label.length <= 63 &&
+    /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(label)
+  );
 }
 
 async function certInfo(name) {
@@ -449,3 +503,4 @@ async function certInfo(name) {
 }
 
 module.exports = router;
+module.exports._test = { patchSslConfig, nginxSslStatus, isValidDomain };

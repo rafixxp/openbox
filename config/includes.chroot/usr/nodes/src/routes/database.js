@@ -3,6 +3,7 @@ const auth = require('../auth');
 const dbStore = require('../db-store');
 const mysql = require('../mysql-client');
 const dbProvision = require('../db-provision');
+const { parseTsv, hasMultipleStatements } = require('../sql-utils');
 
 const router = express.Router();
 
@@ -40,25 +41,6 @@ async function query(res, cfg, sqlText, options, fallback) {
     return null;
   }
   return result;
-}
-
-function parseTsv(text) {
-  const lines = String(text || '').split('\n');
-  if (lines.length && lines[lines.length - 1] === '') lines.pop();
-  return lines.map((line) => (line === '' ? [''] : line.split('\t')).map(unescapeCell));
-}
-
-function unescapeCell(cell) {
-  let out = '';
-  for (let i = 0; i < cell.length; i++) {
-    const ch = cell[i];
-    if (ch === '\\' && i + 1 < cell.length) {
-      const next = cell[++i];
-      const map = { t: '\t', n: '\n', r: '\r', 0: '\0', b: '\b', Z: '\x1a', '\\': '\\' };
-      out += map[next] !== undefined ? map[next] : next;
-    } else out += ch;
-  }
-  return out;
 }
 
 const q = (name) => '`' + name + '`';
@@ -158,18 +140,33 @@ router.get('/', async (req, res) => {
 router.put('/config', auth.requireAdmin, async (req, res) => {
   const checked = validateConfig(req.body || {});
   if (checked.error) return fail(res, 400, checked.error);
+  const previous = dbStore.getAdmin();
+  const password = checked.value.password || (
+    req.body.keepPassword === true && previous && previous.username === checked.value.username
+      ? previous.password
+      : ''
+  );
+  const candidate = { ...checked.value, password };
+  const result = await mysql.query(candidate, 'SELECT 1');
+  if (result.code !== 0) {
+    return res.status(502).json({
+      ok: false,
+      connected: false,
+      error: cleanError(result.stderr, 'Gagal terhubung ke server database; konfigurasi tidak disimpan'),
+    });
+  }
+
   let saved;
   try {
-    saved = dbStore.saveAdmin(checked.value);
+    saved = dbStore.saveAdmin(candidate);
   } catch (e) {
     return fail(res, 500, e.message);
   }
-  const result = await mysql.query(saved, 'SELECT 1');
   res.json({
     ok: true,
     config: dbStore.publicConfig(saved),
-    connected: result.code === 0,
-    error: result.code === 0 ? null : cleanError(result.stderr, 'Gagal terhubung ke server database'),
+    connected: true,
+    error: null,
   });
 });
 
@@ -280,6 +277,36 @@ router.post('/databases/:db/tables', async (req, res) => {
   if (/;\s/.test(ddl)) return fail(res, 400, 'DDL tidak boleh mengandung titik koma di dalamnya');
   const result = await query(res, cfg, ddl, { database: db }, 'DDL gagal');
   if (result) res.json({ ok: true });
+});
+
+router.post('/databases/:db/query', async (req, res) => {
+  const db = req.params.db;
+  let cfg;
+  try {
+    cfg = cfgFor(req, db);
+  } catch (e) {
+    return fail(res, e.status || 500, e.message);
+  }
+
+  const sqlText = String((req.body || {}).sql || '').trim();
+  if (!sqlText) return fail(res, 400, 'Query SQL wajib diisi');
+  if (sqlText.length > 20000) return fail(res, 413, 'Query terlalu panjang (maksimal 20.000 karakter)');
+  if (hasMultipleStatements(sqlText)) return fail(res, 400, 'Hanya satu statement SQL yang dapat dijalankan');
+
+  const result = await mysql.query(cfg, sqlText, { database: db, columnNames: true, maxBuffer: 8 * 1024 * 1024 });
+  if (result.code !== 0) return fail(res, 502, cleanError(result.stderr, 'Query database gagal'));
+
+  const output = parseTsv(result.stdout);
+  const columns = output.length ? output.shift() : [];
+  const rows = output.slice(0, 200);
+  res.json({
+    ok: true,
+    columns,
+    rows,
+    rowCount: output.length,
+    truncated: output.length > rows.length,
+    message: columns.length ? `${output.length} baris dikembalikan` : (result.stdout.trim() || 'Query berhasil'),
+  });
 });
 
 router.post('/databases/:db/tables/:table/truncate', async (req, res) => {
