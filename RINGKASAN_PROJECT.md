@@ -49,10 +49,9 @@ dosfstools
 
 ### 2. `utility-package.list.chroot` — Web Stack & Development
 ```
-build-essential, python3, npm, composer, nodejs
+firmware-linux-free, python3, npm, composer, nodejs
 nginx, openssl, certbot
-mariadb-server, mariadb-client
-make, dbus
+mariadb-server, dbus
 ```
 
 > **Catatan:** Stack web lengkap (LEMP + Node.js + PHP/Composer) sudah *pre-installed* agar siap pakai untuk self-hosting.

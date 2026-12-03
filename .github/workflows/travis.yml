@@ -48,19 +48,6 @@ jobs:
 
       - name: 📝 Setup auto/config
         run: |
-          mkdir -p auto
-          cat > auto/config << 'EOF'
-          #!/bin/sh
-          lb config noauto \
-            --distribution bookworm \
-            --archive-areas "main contrib non-free non-free-firmware" \
-            --mirror-bootstrap http://deb.debian.org/debian \
-            --mirror-chroot http://deb.debian.org/debian \
-            --mirror-binary http://deb.debian.org/debian \
-            --security false \
-            --updates false \
-            "${@}"
-          EOF
           chmod +x auto/config
 
       - name: 🏗️ Configure & Build ISO
