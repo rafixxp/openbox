@@ -10,4 +10,4 @@ mkdir -p /etc/sudoers.d
 
 echo "liveuser ALL=(ALL:ALL) NOPASSWD:ALL" > /etc/sudoers.d/liveuser
 chmod 0440 /etc/sudoers.d/liveuser
-chmod 775 /usr/local/bin/cubesh-setup
+chmod 775 config/includes.chroot/usr/local/bin/cubesh-setup
